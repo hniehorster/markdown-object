@@ -52,6 +52,20 @@ final class HierarchicalChunkerTest extends TestCase
         };
     }
 
+    /** Regression (#9): a 0x85 byte inside a multibyte char must not corrupt \R splits */
+    public function test_chunks_multibyte_content_containing_0x85_bytes(): void
+    {
+        $markdown = "# Heading ✅\n\nPara with Polish ą and emoji 🌅.\n\n"
+            . "| Col ✅ | B |\n|---|---|\n| ą | 🌅 |\n\n"
+            . "```\ncode with ✅ and ą\n```\n";
+
+        $doc = $this->parser->parse($markdown);
+        $mdObj = $this->builder->build($doc, 'filename.md', $markdown, $this->tokenizer);
+        $chunks = $mdObj->toMarkdownChunks(target: 512, hardCap: 1024, tok: $this->tokenizer);
+
+        $this->assertNotEmpty($chunks);
+    }
+
     /** Example 1: Small file (everything fits) */
     public function test_small_file_everything_fits(): void
     {

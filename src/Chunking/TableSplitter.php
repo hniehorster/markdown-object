@@ -21,7 +21,7 @@ final class TableSplitter
     public function split(MarkdownTable $node, Tokenizer $tok, int $target, int $hardCap): array
     {
         $pos = $node->pos;
-        $lines = preg_split("/\R/", trim($node->raw)) ?: [''];
+        $lines = preg_split("/\R/u", trim($node->raw)) ?: [''];
         if (count($lines) < 3) {
             $md = implode("\n", $lines);
 
@@ -63,7 +63,7 @@ final class TableSplitter
                 continue;
             }
             // Coarse split rows in half until under hardCap
-            $bufLines = preg_split("/\R/", $piece->markdown) ?: [''];
+            $bufLines = preg_split("/\R/u", $piece->markdown) ?: [''];
             if (count($bufLines) < 2) {
                 $safe[] = $piece;
 

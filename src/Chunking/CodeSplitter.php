@@ -18,7 +18,7 @@ final class CodeSplitter
     {
         $info = $node->info ?? '';
         $pos = $node->pos;
-        $lines = preg_split("/\R/", $node->bodyRaw) ?: [''];
+        $lines = preg_split("/\R/u", $node->bodyRaw) ?: [''];
         $pieces = [];
         $buf = [];
         $currentPiece = null;
@@ -56,7 +56,7 @@ final class CodeSplitter
             }
             // Hard split by lines even if it means many parts
             $body = preg_replace('/^```[^\n]*\n|\n```$/', '', $piece->markdown);
-            $splitLines = preg_split("/\R/", $body ?? '') ?: [''];
+            $splitLines = preg_split("/\R/u", $body ?? '') ?: [''];
             foreach ($splitLines as $single) {
                 $md = "```{$info}\n".rtrim($single)."\n```";
                 $result[] = new ContentPiece($md, $tok->count($md), $pos);

@@ -34,7 +34,7 @@ final class MarkdownObjectBuilder
     public function build(Document $document, string $filename, string $source, Tokenizer $tokenizer): MarkdownObject
     {
         $root = new MarkdownObject($filename);
-        $lines = preg_split("/\R/", $source) ?: [''];
+        $lines = preg_split("/\R/u", $source) ?: [''];
         $lineStarts = $this->computeLineStarts($source);
 
         // Collect top-level children (CommonMark flattens headings; we'll nest manually)
